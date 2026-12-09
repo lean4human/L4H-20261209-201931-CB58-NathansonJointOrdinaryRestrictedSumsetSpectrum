@@ -24,6 +24,30 @@
           "value": "区间端点由 $h$ 和 $k$ 给定。在每个候选集上同时计算两种基数，保留两个坐标的相容关系。"
         }
       },
+      "review": {
+        "boundary_cases": "For h = 1 both entries are k. For h = k the restricted entry is one. For h > k the restricted entry is zero. Singleton input sets remain in scope.",
+        "correspondence": {
+          "conclusion": "A pair belongs to the finite enumeration exactly when it is realized by some k-element integer set with those two sumset cardinalities.",
+          "correspondence": "The frozen equality of spectra is the Lean membership biconditional. Its two directions give soundness and completeness for the specific interval computation.",
+          "definitions": "The ordinary definition uses pointwise addition with repetition. The restricted definition sums h-element subsets and takes an image to count distinct values.",
+          "hypotheses": "The universal inputs h and k are positive integers. The source set is a finite integer set of exact cardinality k and both counts use the same h.",
+          "reviewer": "site-review-2GpsQvm02nHmMay7-w-xP6hW45pNlk2OdoWwgxeG1GY",
+          "scope": "The audited clause is the final sentence of Problem 18. The preceding given-coordinate decision question is separately located on the same page.",
+          "source_statement": "Problem 18 ends by asking for the entire joint spectrum of ordinary and restricted h-fold sumset cardinalities of k-element integer sets."
+        },
+        "dependencies": "The target uses Mathlib finite sets, closed integer intervals, pointwise addition, finite subset enumeration, sums, cardinality, and natural number arithmetic.",
+        "domains": "The sumsets lie in the additive integers, the input parameters and cardinalities are natural numbers, and the output is a finite set of ordered natural-number pairs.",
+        "evidence": {
+          "audit_sha256": "c7e7d5c79ab4b8b6cc148d75221240124395df48d260d4fd40155d29d3b5671b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b705b3a77e6467fd67d9202ff107a14db3438597c54ad737e7c99a37e0e3d656"
+        },
+        "nonvacuity": "Positive h and k permit the consecutive integer witness from zero through k minus one, and the stated interval endpoint is at least k minus one.",
+        "preparer": "site-publication-d1fee7213ef7ebae414cfffb6e98fed0b81035d4",
+        "reviewer": "site-review-2GpsQvm02nHmMay7-w-xP6hW45pNlk2OdoWwgxeG1GY",
+        "source_sha256": "3fed33aa920d1a45cbd3181452b9aa5ca6e8d80d5266b569616b08585f89864a",
+        "target_digest": "42924076801ab45c8d02933df2fd6a4dff2f79941dc4fdc2180ebb8fc47a8d39"
+      },
       "source": {
         "authors": [
           "Melvyn B. Nathanson"
@@ -34,7 +58,7 @@
         "revision": "d1fee7213ef7ebae414cfffb6e98fed0b81035d4",
         "sha256": "3fed33aa920d1a45cbd3181452b9aa5ca6e8d80d5266b569616b08585f89864a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "42924076801ab45c8d02933df2fd6a4dff2f79941dc4fdc2180ebb8fc47a8d39"
     }
   }
