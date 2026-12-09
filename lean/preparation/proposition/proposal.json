@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $h$ and $k$, compute the set of all pairs $(|hA|,|\\widehat{hA}|)$ realized by $k$-element sets $A\\subseteq\\mathbb Z$.",
+      "id": "positive-parameters-and-integer-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (h k : ℕ), 0 < h → 0 < k → ∀ pair : ℕ × ℕ,\n    pair ∈ NathansonP18b.spectrum h k ↔\n      ∃ A : Finset ℤ, A.card = k ∧ NathansonP18b.sizes A h = pair",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary sumset $hA$ consists of sums of exactly $h$ elements of $A$, with repetitions allowed.",
+      "id": "ordinary-sums",
+      "lean_fragment": "def NathansonP18b.sumset (A : Finset ℤ) : ℕ → Finset ℤ\n  | 0 => {0}\n  | h + 1 => NathansonP18b.sumset A h + A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The restricted sumset $\\widehat{hA}$ consists of sums of exactly $h$ distinct elements of $A$.",
+      "id": "restricted-sums",
+      "lean_fragment": "def NathansonP18b.restrictedSumset (A : Finset ℤ) (h : ℕ) : Finset ℤ :=\n  (A.powersetCard h).image fun S => S.sum id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both coordinates count distinct sum values for the same $A$ at the same $h$.",
+      "id": "joint-cardinalities",
+      "lean_fragment": "def NathansonP18b.sizes (A : Finset ℤ) (h : ℕ) : ℕ × ℕ :=\n  ((NathansonP18b.sumset A h).card, (NathansonP18b.restrictedSumset A h).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $h>k$, the second coordinate is $0$.",
+      "id": "restricted-size-when-h-exceeds-k",
+      "lean_fragment": "def NathansonP18b.restrictedSumset (A : Finset ℤ) (h : ℕ) : Finset ℤ :=\n  (A.powersetCard h).image fun S => S.sum id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the final sentence of Problem 18, the opening reference to integer sets gives $G=\\mathbb Z$, and the second entry is read as the cardinality $|\\widehat{hA}|$.",
+      "id": "source-notation",
+      "lean_fragment": "def NathansonP18b.sizes (A : Finset ℤ) (h : ℕ) : ℕ × ℕ :=\n  ((NathansonP18b.sumset A h).card, (NathansonP18b.restrictedSumset A h).card)\n\ndef NathansonP18b.witnessBound (h k : ℕ) : ℕ :=\n  Nat.factorial (k - 1) * h ^ (k - 1)\n\n/-- Enumerate the pairs by testing all k-element sets in a closed integer interval. -/\ndef NathansonP18b.spectrum (h k : ℕ) : Finset (ℕ × ℕ) :=\n  let interval := Finset.Icc (0 : ℤ) (NathansonP18b.witnessBound h k : ℤ)\n  (interval.powersetCard k).image fun A => NathansonP18b.sizes A h\n\n/-- Nathanson's Problem 18b as the correctness of an explicit finite enumeration. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (h k : ℕ), 0 < h → 0 < k → ∀ pair : ℕ × ℕ,\n    pair ∈ NathansonP18b.spectrum h k ↔\n      ∃ A : Finset ℤ, A.card = k ∧ NathansonP18b.sizes A h = pair",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that this set $\\mathcal J_{h,k}$ is given by the following finite enumeration.\n\n$$\n\\mathcal J_{h,k}\n=\\{(|hB|,|\\widehat{hB}|)\\mid B\\subseteq [0,M(h,k)]\\cap\\mathbb Z,\\ |B|=k\\},\n\\qquad M(h,k)=(k-1)!\\,h^{k-1}.\n$$",
+      "id": "finite-enumeration-correctness",
+      "lean_fragment": "def NathansonP18b.witnessBound (h k : ℕ) : ℕ :=\n  Nat.factorial (k - 1) * h ^ (k - 1)\n\n/-- Enumerate the pairs by testing all k-element sets in a closed integer interval. -/\ndef NathansonP18b.spectrum (h k : ℕ) : Finset (ℕ × ℕ) :=\n  let interval := Finset.Icc (0 : ℤ) (NathansonP18b.witnessBound h k : ℤ)\n  (interval.powersetCard k).image fun A => NathansonP18b.sizes A h\n\n/-- Nathanson's Problem 18b as the correctness of an explicit finite enumeration. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (h k : ℕ), 0 < h → 0 < k → ∀ pair : ℕ × ℕ,\n    pair ∈ NathansonP18b.spectrum h k ↔\n      ∃ A : Finset ℤ, A.card = k ∧ NathansonP18b.sizes A h = pair",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d1fee7213ef7ebae414cfffb6e98fed0b81035d4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the computation explicit by comparing all realizable pairs with the finite image of the k-element integer subsets of a specified closed interval.",
+      "credit": "Melvyn B. Nathanson posed Problem 18 in arXiv:2411.02365v5, Section 7, page 18. The factorial witness bound is proposed by the formalization.",
+      "motivation": "Ordinary and restricted cardinalities can vary together on the same integer set. The question asks for their joint spectrum at a fixed summand count and set size.",
+      "statement": "For positive integers $h$ and $k$, compute the set of all pairs $(|hA|,|\\widehat{hA}|)$ realized by $k$-element sets $A\\subseteq\\mathbb Z$. Show that this set $\\mathcal J_{h,k}$ is given by the following finite enumeration.\n\n$$\n\\mathcal J_{h,k}\n=\\{(|hB|,|\\widehat{hB}|)\\mid B\\subseteq [0,M(h,k)]\\cap\\mathbb Z,\\ |B|=k\\},\n\\qquad M(h,k)=(k-1)!\\,h^{k-1}.\n$$",
+      "title": "Nathanson’s Problem 18b on the joint spectrum of ordinary and restricted sumset sizes"
+    },
+    "zh": {
+      "contribution": "Lean 目标给出明确的有限枚举，将全体可实现有序对与指定闭整数区间内所有 k 元子集的基数对逐项比较。",
+      "credit": "Melvyn B. Nathanson 在 arXiv:2411.02365v5 第 7 节第 18 页提出第 18 题。阶乘形式的见证区间端点由本形式化提出。",
+      "motivation": "同一个有限整数集的普通和集基数与受限和集基数可能相互制约。题目要求计算给定重数和集合基数时两种基数的联合谱。",
+      "statement": "给定正整数 $h$ 和 $k$，计算所有 $k$ 元整数集 $A\\subseteq\\mathbb Z$ 能够实现的有序对 $(|hA|,|\\widehat{hA}|)$ 所成的集合。证明此集合 $\\mathcal J_{h,k}$ 由下述有限枚举给出。\n\n$$\n\\mathcal J_{h,k}\n=\\{(|hB|,|\\widehat{hB}|)\\mid B\\subseteq [0,M(h,k)]\\cap\\mathbb Z,\\ |B|=k\\},\n\\qquad M(h,k)=(k-1)!\\,h^{k-1}.\n$$",
+      "title": "Nathanson 关于普通与受限和集基数联合谱的问题 18b"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-201931-CB58-NathansonJointOrdinaryRestrictedSumsetSpectrum",
+  "review_scope": {
+    "boundary_cases": "For h = 1 both entries are k. For h = k the restricted entry is one. For h > k the restricted entry is zero. Singleton input sets remain in scope.",
+    "correspondence": {
+      "conclusion": "A pair belongs to the finite enumeration exactly when it is realized by some k-element integer set with those two sumset cardinalities.",
+      "correspondence": "The frozen equality of spectra is the Lean membership biconditional. Its two directions give soundness and completeness for the specific interval computation.",
+      "definitions": "The ordinary definition uses pointwise addition with repetition. The restricted definition sums h-element subsets and takes an image to count distinct values.",
+      "hypotheses": "The universal inputs h and k are positive integers. The source set is a finite integer set of exact cardinality k and both counts use the same h.",
+      "reviewer": "site-review-2GpsQvm02nHmMay7-w-xP6hW45pNlk2OdoWwgxeG1GY",
+      "scope": "The audited clause is the final sentence of Problem 18. The preceding given-coordinate decision question is separately located on the same page.",
+      "source_statement": "Problem 18 ends by asking for the entire joint spectrum of ordinary and restricted h-fold sumset cardinalities of k-element integer sets."
+    },
+    "dependencies": "The target uses Mathlib finite sets, closed integer intervals, pointwise addition, finite subset enumeration, sums, cardinality, and natural number arithmetic.",
+    "domains": "The sumsets lie in the additive integers, the input parameters and cardinalities are natural numbers, and the output is a finite set of ordered natural-number pairs.",
+    "nonvacuity": "Positive h and k permit the consecutive integer witness from zero through k minus one, and the stated interval endpoint is at least k minus one.",
+    "preparer": "site-publication-d1fee7213ef7ebae414cfffb6e98fed0b81035d4",
+    "reviewer": "site-review-2GpsQvm02nHmMay7-w-xP6hW45pNlk2OdoWwgxeG1GY",
+    "source_sha256": "3fed33aa920d1a45cbd3181452b9aa5ca6e8d80d5266b569616b08585f89864a",
+    "target_digest": "42924076801ab45c8d02933df2fd6a4dff2f79941dc4fdc2180ebb8fc47a8d39"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Melvyn B. Nathanson"
+    ],
+    "locator": "arXiv:2411.02365v5, §7, p. 18, final sentence of Problem 18 (18b). See §1, pp. 1–2 for the definitions.",
+    "path": "README.md",
+    "prior_credit": "Melvyn B. Nathanson posed the joint spectrum calculation. The factorial bound is the finite enumeration proposed for this formalization.",
+    "revision": "d1fee7213ef7ebae414cfffb6e98fed0b81035d4",
+    "sha256": "3fed33aa920d1a45cbd3181452b9aa5ca6e8d80d5266b569616b08585f89864a"
+  },
+  "source_digest": "3fed33aa920d1a45cbd3181452b9aa5ca6e8d80d5266b569616b08585f89864a",
+  "sources": {
+    "README.md": {
+      "sha256": "3fed33aa920d1a45cbd3181452b9aa5ca6e8d80d5266b569616b08585f89864a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\n/-- Ordinary sums of exactly h elements, with repetitions allowed. -/\ndef NathansonP18b.sumset (A : Finset ℤ) : ℕ → Finset ℤ\n  | 0 => {0}\n  | h + 1 => NathansonP18b.sumset A h + A\n\n/-- Sums over h-element subsets, with duplicate sum values merged. -/\ndef NathansonP18b.restrictedSumset (A : Finset ℤ) (h : ℕ) : Finset ℤ :=\n  (A.powersetCard h).image fun S => S.sum id\n\ndef NathansonP18b.sizes (A : Finset ℤ) (h : ℕ) : ℕ × ℕ :=\n  ((NathansonP18b.sumset A h).card, (NathansonP18b.restrictedSumset A h).card)\n\ndef NathansonP18b.witnessBound (h k : ℕ) : ℕ :=\n  Nat.factorial (k - 1) * h ^ (k - 1)\n\n/-- Enumerate the pairs by testing all k-element sets in a closed integer interval. -/\ndef NathansonP18b.spectrum (h k : ℕ) : Finset (ℕ × ℕ) :=\n  let interval := Finset.Icc (0 : ℤ) (NathansonP18b.witnessBound h k : ℤ)\n  (interval.powersetCard k).image fun A => NathansonP18b.sizes A h\n\n/-- Nathanson's Problem 18b as the correctness of an explicit finite enumeration. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (h k : ℕ), 0 < h → 0 < k → ∀ pair : ℕ × ℕ,\n    pair ∈ NathansonP18b.spectrum h k ↔\n      ∃ A : Finset ℤ, A.card = k ∧ NathansonP18b.sizes A h = pair\n",
+    "state": "preparing",
+    "target_digest": "42924076801ab45c8d02933df2fd6a4dff2f79941dc4fdc2180ebb8fc47a8d39"
+  },
+  "target_id": "proposition"
+}
