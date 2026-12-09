@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-201931-CB58-NathansonJointOrdinaryRestrictedSumsetSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $h$ and $k$, compute the set of all pairs $(|hA|,|\\widehat{hA}|)$ realized by $k$-element sets $A\\subseteq\\mathbb Z$. Show that this set $\\mathcal J_{h,k}$ is given by the following finite enumeration.\n\n$$\n\\mathcal J_{h,k}\n=\\{(|hB|,|\\widehat{hB}|)\\mid B\\subseteq [0,M(h,k)]\\cap\\mathbb Z,\\ |B|=k\\},\n\\qquad M(h,k)=(k-1)!\\,h^{k-1}.\n$$",
+          "title": "Nathanson’s Problem 18b on the joint spectrum of ordinary and restricted sumset sizes",
+          "value": "The bound gives a search interval determined by $h$ and $k$. The enumeration keeps the compatibility between the two sizes by computing them on each candidate set together."
+        },
+        "zh": {
+          "statement": "给定正整数 $h$ 和 $k$，计算所有 $k$ 元整数集 $A\\subseteq\\mathbb Z$ 能够实现的有序对 $(|hA|,|\\widehat{hA}|)$ 所成的集合。证明此集合 $\\mathcal J_{h,k}$ 由下述有限枚举给出。\n\n$$\n\\mathcal J_{h,k}\n=\\{(|hB|,|\\widehat{hB}|)\\mid B\\subseteq [0,M(h,k)]\\cap\\mathbb Z,\\ |B|=k\\},\n\\qquad M(h,k)=(k-1)!\\,h^{k-1}.\n$$",
+          "title": "Nathanson 关于普通与受限和集基数联合谱的问题 18b",
+          "value": "区间端点由 $h$ 和 $k$ 给定。在每个候选集上同时计算两种基数，保留两个坐标的相容关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Melvyn B. Nathanson"
+        ],
+        "locator": "arXiv:2411.02365v5, §7, p. 18, final sentence of Problem 18 (18b). See §1, pp. 1–2 for the definitions.",
+        "path": "README.md",
+        "prior_credit": "Melvyn B. Nathanson posed the joint spectrum calculation. The factorial bound is the finite enumeration proposed for this formalization.",
+        "revision": "d1fee7213ef7ebae414cfffb6e98fed0b81035d4",
+        "sha256": "3fed33aa920d1a45cbd3181452b9aa5ca6e8d80d5266b569616b08585f89864a"
+      },
+      "state": "preparing",
+      "target_digest": "42924076801ab45c8d02933df2fd6a4dff2f79941dc4fdc2180ebb8fc47a8d39"
+    }
+  }
 }
