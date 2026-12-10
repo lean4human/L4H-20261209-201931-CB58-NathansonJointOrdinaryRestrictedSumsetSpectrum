@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domains include h = 1, k = 1 and h > k, with h = 0 and k = 0 excluded by the explicit positivity premises.",
+      "clause": "positive-parameters-and-integer-domain",
+      "conclusion": "The unrestricted side asks for a size pair realized by a k-element integer set, and the biconditional identifies it with enumeration membership.",
+      "definitions": "A Finset of integers has exactly the finite-set meaning needed for a k-element subset of the additive integers.",
+      "dependencies": "The statement uses the finite-set cardinality and integer and natural number types provided by Mathlib.",
+      "hypotheses": "The hypotheses 0 < h and 0 < k impose exactly the positive parameters of Section 1 and the frozen statement.",
+      "nonvacuity": "For each permitted k, the set of consecutive integers from 0 through k minus one gives at least one unrestricted witness.",
+      "quantifiers": "The target quantifies over every h and k in Nat and every proposed pair in Nat × Nat, with one existential set on the realizability side.",
+      "scope_and_credit": "The integer domain follows Problem 18’s opening sentence and Section 7, with the parameter convention taken from Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For h = 1 the recursion yields A, while the zero case is the empty-sum base used by the recursion.",
+      "clause": "ordinary-sums",
+      "conclusion": "Its output consists of all distinct values of sums of exactly h elements of A, ready for finite-set cardinality.",
+      "definitions": "The singleton containing zero represents the empty sum. Pointwise addition appends any element of A to each preceding value.",
+      "dependencies": "Mathlib pointwise addition on Finsets of integers supplies the binary operation used by the recursion.",
+      "hypotheses": "The recursion permits each summand to be any member of A independently, so occurrences of the same element can repeat.",
+      "nonvacuity": "A nonempty A admits repeated use of any one element, so the ordinary sumset is nonempty for the permitted parameters.",
+      "quantifiers": "The definition is recursive in h for each fixed finite integer set A and is evaluated at the same positive h as the restricted sumset.",
+      "scope_and_credit": "The ordinary-sum definition is Nathanson’s Section 1 definition on page 1, specialized to integer values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For h = 1 the values are A, for h = k the unique subset is A, and for h > k there are no subsets of the required size.",
+      "clause": "restricted-sums",
+      "conclusion": "The image merges equal sums from different subsets, so its cardinality counts distinct restricted values.",
+      "definitions": "A.powersetCard h enumerates subsets of cardinality h, and S.sum id adds the integer elements of each subset exactly once.",
+      "dependencies": "The definition uses Mathlib finite subset enumeration, finite sums, and image, with equality on integers.",
+      "hypotheses": "Distinct summands follow from selecting members of a subset. No order of the summands is needed for addition in the integers.",
+      "nonvacuity": "An h-element subset exists when 1 ≤ h ≤ k for a k-element input, and its element sum gives a restricted value.",
+      "quantifiers": "For each same h and A, the finite domain ranges over all h-element subsets of A.",
+      "scope_and_credit": "The subset-sum formulation appears in Nathanson’s Section 1 on page 1 and is used for the restricted coordinate of 18b.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When h = 1 the pair is (k,k), and when h = k the restricted cardinality is one for every witness.",
+      "clause": "joint-cardinalities",
+      "conclusion": "The ordered natural-number pair counts distinct values and preserves the correlation induced by the common witness.",
+      "definitions": "The first component is the cardinality of the pointwise sumset and the second is the cardinality of the image of restricted sums.",
+      "dependencies": "The product type Nat × Nat and the two Finset cardinalities implement the two coordinates.",
+      "hypotheses": "In the target, the shared witness has card A = k and the shared number of summands is positive.",
+      "nonvacuity": "For fixed positive h and k the consecutive integer witness yields a pair, and no separate choice of witness is required for either coordinate.",
+      "quantifiers": "The same two inputs A and h are supplied to both sumset operations in each evaluation of sizes.",
+      "scope_and_credit": "Nathanson’s final sentence uses a single A inside an ordered pair. The restricted entry is read as its size in the context of the problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h = k the subset A itself is present and gives one restricted value. Emptiness applies when h strictly exceeds k.",
+      "clause": "restricted-size-when-h-exceeds-k",
+      "conclusion": "The restricted component of sizes is therefore zero, while the ordinary component is still computed from the same A.",
+      "definitions": "The restricted sumset is the image of all h-element subsets. The image of an empty finite set is empty.",
+      "dependencies": "The case uses the finite power set cardinality condition and the cardinality of the resulting finite image.",
+      "hypotheses": "From A.card = k and h > k it follows that there is no h-element subset of A.",
+      "nonvacuity": "There is still a k-element integer witness for h > k, and the ordinary value gives a pair with second coordinate zero.",
+      "quantifiers": "This boundary case applies to all positive h and k with h > k and to each integer witness of cardinality k.",
+      "scope_and_credit": "Page 2 of Section 1 explicitly gives the empty restricted sumset convention. The full 18b enumeration retains this case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reading the hatted set as its cardinality also gives the zero entry when h exceeds k, as specified in Section 1.",
+      "clause": "source-notation",
+      "conclusion": "Finset of integers and the pair of Finset.card values capture the integer domain and both entries in the intended order.",
+      "definitions": "Problem 18 opens with finite sets of integers, and its restricted entry is interpreted as the cardinality of the hatted set.",
+      "dependencies": "The interpretation uses Section 1’s definitions and Section 7’s context, together with the explicit Finset cardinality operations.",
+      "hypotheses": "The integer group is the setting of Section 7, and the positive size variable in the preceding decision sentence supports the cardinality reading.",
+      "nonvacuity": "Both cardinalities are defined for every k-element integer witness, including witnesses whose restricted sumset has no values.",
+      "quantifiers": "The final set comprehension ranges over one k-element set A for a given h and k and compares its two numerical sizes.",
+      "scope_and_credit": "The publication reference preserves the printed reading of the final sentence, and the frozen manuscript records the mathematical interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the endpoint is 1, and for h = 1 both sizes equal k. The enumeration also retains pairs with a zero restricted entry for h > k.",
+      "clause": "finite-enumeration-correctness",
+      "conclusion": "Membership in the image gives a realizable integer witness. The converse requires every realizable pair to have a witness in that interval.",
+      "definitions": "The endpoint is Nat.factorial (k - 1) times h to the power k - 1, cast to integers for Finset.Icc, then tested using all k-element subsets.",
+      "dependencies": "The enumerator uses integer intervals, finite image and equality, arithmetic and the two sumset definitions. The statement imports Mathlib.",
+      "hypotheses": "The sampled witness B lies in the closed integer interval with lower endpoint zero and has exactly k elements by powersetCard.",
+      "nonvacuity": "The interval contains a k-element witness since h is positive and (k minus one) factorial is at least k minus one.",
+      "quantifiers": "For all positive h and k the biconditional is checked for each natural-number pair, so it expresses equality of the two sets of pairs.",
+      "scope_and_credit": "Nathanson asks to compute the joint spectrum. The explicit factorial endpoint is this formalization’s proposed computation, with correctness as the proof obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b705b3a77e6467fd67d9202ff107a14db3438597c54ad737e7c99a37e0e3d656",
+  "repository": "lean4human/L4H-20261209-201931-CB58-NathansonJointOrdinaryRestrictedSumsetSpectrum",
+  "reviewer_operation": "site-review-2GpsQvm02nHmMay7-w-xP6hW45pNlk2OdoWwgxeG1GY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of Problem 18 asks to compute all jointly realized pairs. Sections 1 and 7 supply the positive parameters, sumset definitions and integer scope, while the printed restricted entry is understood as a cardinality from the size question. The frozen manuscript covers the same A and h, both counts, the h > k convention and the complete explicit enumeration. The Lean target quantifies over all pairs and uses both directions of membership, with the interval bound credited to the formalization. The preceding decision question tests a supplied pair under its own bounds.",
+  "source_digest": "3fed33aa920d1a45cbd3181452b9aa5ca6e8d80d5266b569616b08585f89864a",
+  "target_id": "proposition"
+}
